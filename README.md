@@ -1,5 +1,5 @@
 
-# Ex.No:12 Design an application that draws basic graphical primitives on the screen.
+# Ex.No:7 Design an application that draws basic graphical primitives on the screen.
 
 
 ## AIM:
@@ -27,17 +27,78 @@ Step 6: Draw basic object details give in MainActivity file.
 Step 7: Save and run the application.
 
 ## PROGRAM:
+
+
+# activitymain.xml
 ```
-/*
-Program to create and design an android application that draws basic graphical primitives on the screen.
-Developed by:
-Registeration Number :
-*/
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+    <ImageView
+        android:id="@+id/imageView1"
+        android:layout_width="413dp"
+        android:layout_height="736dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
 ```
+# MainActivity.java
+```
+package com.example.muiex_07;
+import androidx.appcompat.app.AppCompatActivity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import java.nio.file.Path;
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        //Creating a Bitmap
+        Bitmap bg = Bitmap.createBitmap(720, 1280,Bitmap.Config.ARGB_8888);
+        //Setting the Bitmap as background for the ImageView
+        ImageView i = (ImageView) findViewById(R.id.imageView1);
+        i.setBackgroundDrawable(new BitmapDrawable(bg));
+        //Creating the Canvas Object
+        Canvas canvas = new Canvas(bg);
+        //Creating the Paint Object and set its color & TextSize
+        Paint paint = new Paint();
+        paint.setColor(Color.RED);
+        paint.setTextSize(50);
+        //To draw a Circle
+        canvas.drawText("Circle", 120, 150, paint);
+        canvas.drawCircle(200, 350, 150, paint);
+        //To draw a Rectangle
+        canvas.drawText("Rectangle", 420, 150, paint);
+        canvas.drawRect(400, 200, 650, 700, paint);
+        //To draw a Square
+        canvas.drawText("Square", 120, 800, paint);
+        canvas.drawRect(50, 850, 350, 1150, paint);
+        //To draw a Line
+        canvas.drawText("Line", 500, 800, paint);
+        canvas.drawLine(520, 850, 520, 1150, paint);
+    }
+}
+```
+
 
 ## OUTPUT
 
 
+<img width="1366" height="768" alt="Screenshot 2026-11-27 084642" src="https://github.com/user-attachments/assets/496fccea-8c78-4e86-a5c7-b55fa35d0f6e" />
 
 
 ## RESULT
